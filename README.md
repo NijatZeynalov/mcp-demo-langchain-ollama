@@ -20,6 +20,28 @@ It is designed as a lightweight, educational showcase, not a production system.
 Each tool runs independently (non-sequential), following MCP’s modular design philosophy.
 
 
+## How to run?
+```bash
+python server.py --server_type=sse
+```
+```bash
+python langchain_client.py
+```
+
+###  Runtime Flow
+1️. **Initialization Phase**
+*   Server starts and registers tools
+*   Client connects to the server
+*   Client discovers available tools
+*   Agent initializes with those tools
+
+2️. **Interaction Phase**
+*   User sends a natural-language request
+*   Agent selects the right tool and forms an SQL query
+*   MCP executes the query and returns results
+*   Agent formats a clean, human-readable response
+
+
 ##  Tech Stack
 - **Language:** Python 3.10+  
 - **Frameworks:** FastMCP · LangChain · SQLite  
