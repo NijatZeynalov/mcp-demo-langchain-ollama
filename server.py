@@ -8,7 +8,6 @@ def init_db():
     conn = sqlite3.connect('course_demo.db')
     cursor = conn.cursor()
 
-    # --- Students Table ---
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS students (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -170,4 +169,5 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
     # Only pass server_type to run()
+
     mcp.run(args.server_type)
